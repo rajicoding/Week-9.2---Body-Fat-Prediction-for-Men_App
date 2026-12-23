@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Body Fat Prediction for Men</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eaf1fc, #dce8f8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 55px rgba(36, 76, 131, 0.13);
+        }
+
+        /* LEFT PANEL */
+
+        .left-panel {
+            background: linear-gradient(145deg, #244c83, #397fbd);
+            color: white;
+            padding: 55px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .left-panel h1 {
+            font-size: 30px;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .left-description {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #e2edfa;
+            margin-bottom: 38px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 23px;
+            font-size: 13px;
+            color: #f0f5fc;
+        }
+
+        .feature-icon {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.14);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .left-footer {
+            margin-top: 30px;
+            font-size: 11px;
+            color: #d3e3f5;
+        }
+
+        /* RIGHT PANEL */
+
+        .right-panel {
+            padding: 55px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 32px;
+        }
+
+        .form-heading h2 {
+            font-size: 25px;
+            color: #244c83;
+            margin-bottom: 8px;
+        }
+
+        .form-heading p {
+            font-size: 13px;
+            color: #8994a3;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #35465e;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 16px;
+            border: 1px solid #dce3ec;
+            border-radius: 11px;
+            background: #fafcff;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #397fbd;
+            box-shadow: 0 0 0 3px rgba(57,127,189,0.10);
+            background: white;
+        }
+
+        input::placeholder {
+            color: #abb5c2;
+        }
+
+        .helper {
+            display: block;
+            margin-top: 6px;
+            color: #9aa4b1;
+            font-size: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(100deg, #244c83, #397fbd);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(36,76,131,0.22);
+        }
+
+        .right-footer {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 10px;
+            color: #a0a9b6;
+        }
+
+        @media(max-width: 750px) {
+
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 35px 30px;
+            }
+
+            .left-panel h1 {
+                font-size: 26px;
+            }
+
+            .left-description {
+                margin-bottom: 22px;
+            }
+
+            .left-footer {
+                margin-top: 10px;
+            }
+
+            .right-panel {
+                padding: 35px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- LEFT INTRODUCTION PANEL -->
+
+    <div class="left-panel">
+
+        <div class="brand-icon">♥</div>
+
+        <h1>Understand Your Body Composition</h1>
+
+        <p class="left-description">
+            Get an AI-powered body fat percentage prediction
+            based on your body measurements, designed
+            specifically for men.
+        </p>
+
+        <div class="feature">
+            <div class="feature-icon">⚕</div>
+            <span>AI-Powered Body Fat Analysis</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">✦</div>
+            <span>Machine Learning Prediction</span>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">▥</div>
+            <span>Instant Prediction Results</span>
+        </div>
+
+        <p class="left-footer">
+            Smart Insights. Better Awareness.
+        </p>
+
+    </div>
+
+
+    <!-- RIGHT INPUT PANEL -->
+
+    <div class="right-panel">
+
+        <div class="form-heading">
+
+            <h2>Men's Body Fat Assessment</h2>
+
+            <p>
+                Enter your body measurements below to calculate
+                your estimated body fat percentage.
+            </p>
+
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-group">
+
+                <label for="Density">Body Density</label>
+
+                <input type="number"
+                       id="Density"
+                       name="Density"
+                       step="any"
+                       min="0"
+                       placeholder="e.g. 1.05"
+                       required>
+
+                <span class="helper">
+                    Enter your body density value.
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="Chest">Chest Circumference (cm)</label>
+
+                <input type="number"
+                       id="Chest"
+                       name="Chest"
+                       step="any"
+                       min="0"
+                       placeholder="e.g. 102.4"
+                       required>
+
+                <span class="helper">
+                    Enter your chest measurement in cm.
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="Abdomen">Abdomen Circumference (cm)</label>
+
+                <input type="number"
+                       id="Abdomen"
+                       name="Abdomen"
+                       step="any"
+                       min="0"
+                       placeholder="e.g. 91.6"
+                       required>
+
+                <span class="helper">
+                    Enter your abdomen measurement in cm.
+                </span>
+
+            </div>
+
+
+            <button type="submit" class="submit-btn">
+                Calculate My Body Fat →
+            </button>
+
+        </form>
+
+        <div class="right-footer">
+            AI-Powered Body Fat Prediction System for Men
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

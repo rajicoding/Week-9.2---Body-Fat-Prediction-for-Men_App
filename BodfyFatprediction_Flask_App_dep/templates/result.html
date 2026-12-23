@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Body Fat Prediction Result</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #eaf1fc, #dce8f8);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            color: #263b59;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background: #ffffff;
+            padding: 45px 50px;
+            border-radius: 28px;
+            box-shadow: 0 15px 45px rgba(34, 67, 110, 0.10);
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-size: 29px;
+            color: #244c83;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #8490a0;
+        }
+
+        .percentage-card {
+            background: #f3f7fd;
+            border: 1px solid #e5edf8;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .percentage-label {
+            color: #6f7d90;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .percentage {
+            font-size: 55px;
+            font-weight: 700;
+            color: #244c83;
+            margin: 10px 0 5px;
+        }
+
+        .percentage-caption {
+            font-size: 12px;
+            color: #8995a5;
+        }
+
+        .progress-section {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #77869a;
+            margin-bottom: 9px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 13px;
+            background: #dfe7f1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #244c83, #438ac5);
+            border-radius: 20px;
+            transition: width 0.8s ease;
+        }
+
+        .result-box {
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .result-box h2 {
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .result-box p {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .ideal {
+            background: #eaf6ee;
+            color: #27834b;
+            border: 1px solid #ccebd6;
+        }
+
+        .overfat {
+            background: #fff1e8;
+            color: #c35b20;
+            border: 1px solid #ffdbc3;
+        }
+
+        .lean {
+            background: #eaf2ff;
+            color: #315f9b;
+            border: 1px solid #d1e2fa;
+        }
+
+        .explanation {
+            font-size: 12px;
+            color: #788597;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #244c83, #397fbd);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(36, 76, 131, 0.22);
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            padding: 13px 15px;
+            border: 1px solid #f1dfb9;
+            background: #fffaf0;
+            border-radius: 10px;
+            color: #856b3d;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            border-top: 1px solid #edf0f4;
+            margin-top: 30px;
+            padding-top: 22px;
+            font-size: 12px;
+            color: #929cab;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 30px 22px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .percentage {
+                font-size: 43px;
+            }
+
+            .result-box h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Your Body Fat Analysis</h1>
+            <p class="subtitle">
+                Your AI-powered body composition prediction
+            </p>
+        </div>
+
+        <div class="percentage-card">
+
+            <p class="percentage-label">
+                Your Body Fat Percentage
+            </p>
+
+            <div class="percentage">
+                {{ "%.2f"|format(bodyfat) }}%
+            </div>
+
+            <p class="percentage-caption">
+                Predicted body fat level
+            </p>
+
+            <div class="progress-section">
+
+                <div class="progress-heading">
+                    <span>Body Fat Indicator</span>
+                    <span>{{ "%.2f"|format(bodyfat) }}%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: {{ bar_width }}%;">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% if prediction == "Overfat" %}
+
+        <div class="result-box overfat">
+            <h2>⚠️ {{ prediction }}</h2>
+            <p>Health Status: {{ health_status }}</p>
+            <div class="explanation">
+                Your predicted body fat falls in the Overfat
+                category according to this application's thresholds.
+            </div>
+        </div>
+
+        {% elif prediction == "Lean" %}
+
+        <div class="result-box lean">
+            <h2>ℹ️ {{ prediction }}</h2>
+            <p>Health Status: {{ health_status }}</p>
+            <div class="explanation">
+                Your predicted body fat falls in the Lean
+                category according to this application's thresholds.
+            </div>
+        </div>
+
+        {% else %}
+
+        <div class="result-box ideal">
+            <h2>✓ {{ prediction }}</h2>
+            <p>Health Status: {{ health_status }}</p>
+            <div class="explanation">
+                Your predicted body fat falls in the Ideal Weight
+                category according to this application's thresholds.
+            </div>
+        </div>
+
+        {% endif %}
+
+        <a href="/" class="button">
+            ↻ Predict Again
+        </a>
+
+        <div class="disclaimer">
+            <strong>Disclaimer:</strong>
+            This prediction is an estimate generated by an AI model
+            and is not a medical diagnosis. The displayed categories
+            are based on the application's predefined thresholds.
+        </div>
+
+        <div class="footer">
+            AI-Powered Body Fat Prediction System for Men
+        </div>
+
+    </div>
+
+</body>
+</html>
